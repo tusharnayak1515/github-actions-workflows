@@ -134,7 +134,8 @@ jobs:
     name: Build & Push Docker image
     # needs: [build, security]
     needs: [build]
-    if: needs.build.result == 'success' && inputs.is-docker-build == 'true' && needs.security.result == 'success'
+    if: needs.build.result == 'success' && inputs.is-docker-build == 'true'
+    # if: needs.build.result == 'success' && inputs.is-docker-build == 'true' && needs.security.result == 'success'
     # if: needs.build.result == 'success' && (needs.security.result == 'success' || needs.security.result == 'skipped' || needs.security.result == null) && inputs.is-docker-build == 'true'
     # if: needs.build.result == 'success' && needs.security.result == 'success' && inputs.is-docker-build == 'true'
     runs-on: ubuntu-latest
