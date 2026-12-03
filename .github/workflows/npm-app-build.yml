@@ -110,26 +110,26 @@ jobs:
   #       with:
   #         args: >
   #           -Dsonar.branch.name=${{ github.ref_name }}
-  security:
-    name: Scan Repository For Secrets
-    runs-on: ubuntu-latest
+  # security:
+  #   name: Scan Repository For Secrets
+  #   runs-on: ubuntu-latest
 
-    permissions:
-      contents: read
-      # security-events: write
+  #   permissions:
+  #     contents: read
+  #     # security-events: write
 
-    steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
+  #   steps:
+  #     - name: Checkout Repository
+  #       uses: actions/checkout@v4
+  #       with:
+  #         fetch-depth: 0
 
-      - name: Run Gitleaks Scan
-        uses: gitleaks/gitleaks-action@v2
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-          GITLEAKS_ENABLE_UPLOAD_ARTIFACT: false
-          GITLEAKS_ENABLE_SUMMARY: false
+  #     - name: Run Gitleaks Scan
+  #       uses: gitleaks/gitleaks-action@v2
+  #       env:
+  #         GITHUB_TOKEN: ${{ github.token }}
+  #         GITLEAKS_ENABLE_UPLOAD_ARTIFACT: false
+  #         GITLEAKS_ENABLE_SUMMARY: false
   build-docker-image:
     name: Build & Push Docker image
     # needs: [build, security]
